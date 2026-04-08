@@ -1,0 +1,5 @@
+{
+  "name": "SoniColor",
+  "description": "A mobile-first web app for music-based emotional archiving. Listen to songs, describe your feelings, and generate AI-driven visual records.",
+  "requestFramePermissions": []
+}

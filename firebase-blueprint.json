@@ -1,0 +1,88 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "User profile information",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "email": { "type": "string", "format": "email" },
+        "displayName": { "type": "string" },
+        "photoURL": { "type": "string" }
+      },
+      "required": ["uid", "email"]
+    },
+    "Song": {
+      "title": "Song",
+      "description": "Cached song information from external API",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "title": { "type": "string" },
+        "artist": { "type": "string" },
+        "albumArt": { "type": "string" },
+        "previewUrl": { "type": "string" }
+      },
+      "required": ["id", "title", "artist"]
+    },
+    "EmotionalRecord": {
+      "title": "Emotional Record",
+      "description": "A user's visual emotional record for a specific song",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "songId": { "type": "string" },
+        "moodTag": { "type": "string" },
+        "description": { "type": "string" },
+        "imageUrl": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "songId", "moodTag", "imageUrl", "createdAt"]
+    },
+    "Playlist": {
+      "title": "Playlist",
+      "description": "A collection of songs associated with moods",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "name": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "name", "createdAt"]
+    },
+    "PlaylistItem": {
+      "title": "Playlist Item",
+      "description": "A song within a playlist with an associated mood",
+      "type": "object",
+      "properties": {
+        "playlistId": { "type": "string" },
+        "songId": { "type": "string" },
+        "moodTag": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["playlistId", "songId", "moodTag", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "User",
+      "description": "User profiles"
+    },
+    "/songs/{songId}": {
+      "schema": "Song",
+      "description": "Cached song metadata"
+    },
+    "/emotionalRecords/{recordId}": {
+      "schema": "EmotionalRecord",
+      "description": "All emotional records"
+    },
+    "/playlists/{playlistId}": {
+      "schema": "Playlist",
+      "description": "User playlists"
+    },
+    "/playlists/{playlistId}/items/{itemId}": {
+      "schema": "PlaylistItem",
+      "description": "Songs in a playlist"
+    }
+  }
+}
